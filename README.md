@@ -1,20 +1,2 @@
-# Biblical Life — Rise Up Ministries
-Version 1.0. No build step or dependencies.
-
-## Run locally
-Extract the ZIP. Open index.html for basic browsing, or run `python -m http.server 8000` in this folder and visit http://localhost:8000 for PWA testing. Keep all files together.
-
-## Publish free with GitHub Pages
-Create a public GitHub repository, upload the contents of this folder to its root, commit, then go to Settings > Pages > Deploy from a branch > main / (root) > Save. Open the URL shown by GitHub once deployment completes. Alternatively upload the folder to any HTTPS static host. Hosting terms can change.
-
-## Install
-Android Chrome: open the published HTTPS URL, use Install app or browser menu > Add to Home screen. iPhone Safari: Share > Add to Home Screen. Desktop Chrome/Edge: use the install option if available. Browser support varies.
-
-## Offline and privacy
-After a successful first online visit and service worker installation, the app shell and all local study content work offline. External NLT links require internet. Favorites, daily checks and journal use localStorage; no account, sync or encryption. Export journal backups; clearing browser data can erase records. Do not publish exported journals. 
-
-## Maintain
-Edit data.js (category|title|references separated by semicolon-space|response|application). Keep row order stable because IDs are row indexes. Add new rows at the end. Detailed contextual notes are in app.js (deep object); other entries have guided study prompts. Update CACHE version in sw.js after edits. NLT text is linked, not bundled. Review interpretations and references before public ministry release. No AI backend or native app store package included.
-
-## Verification
-JavaScript syntax and data structure checked; real-device installation and browser interaction still require testing after deployment.
+# Kingdom Compass 2.0 — Rise Up Ministries
+Replace all nine files in the existing GitHub repository root. Commit to main and wait for Pages deployment. Reload twice or use a private tab to test. Existing local storage keys are preserved; export journal backups before updates. No paid dependencies. Search is local synonym-based ranking of the original curated database, not an AI model or full Bible search. Only three studies have passage-specific contextual notes; other entries remain guided studies. Commentary and prayers are not Scripture. NLT links require internet. Review all content before public promotion. Test installation and offline mode on the deployed HTTPS site. For local testing run python -m http.server 8000. Future AI requires a server-side endpoint, licensed Bible source and citation validation; never put API secrets in GitHub Pages.
