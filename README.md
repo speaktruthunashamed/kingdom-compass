@@ -1,2 +1,1 @@
-Kingdom Compass 3.3
-Upload all ten files to the existing GitHub Pages root. Contextual family phrase matching, clarification, six new studies, preserved translation and local storage. Rule-based only; not AI or full Bible search.
+Kingdom Compass 3.4 visual update. Upload all files at repository root, replacing existing files. AI is not connected. Existing local storage keys and study data preserved. Hero artwork is a cropped approved concept; icon is a simplified compass. Refresh after deployment.
