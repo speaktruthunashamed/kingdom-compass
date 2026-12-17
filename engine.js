@@ -62,9 +62,20 @@ function discover(question,ranked,result){
  [/\b(grief|grieving|mourning|died|death|bereavement)\b|passed away/, /./,[['Psalm 34:18','God is near the brokenhearted.'],['John 11:32-36','Jesus weeps with those grieving.'],['2 Corinthians 1:3-4','God comforts those in affliction.']]],
  [/\b(rejected|rejection|lonely|loneliness|abandoned)\b/, /./,[['Psalm 34:18','God is near the brokenhearted.'],['Romans 8:31-39','Paul describes the security of God’s love in Christ.']]]];
  for(const [a,b,refs] of concepts)if(a.test(q)&&b.test(q))for(const [ref,note] of refs)add(ref,note);
- for(const x of result.studies)for(const ref of x.refs)add(ref,'From the related study: '+x.title);
+ const extra=[
+[/alone|lonel|isolat/, [['Psalm 27:10','God’s care when family forsakes us.'],['John 14:15-18','Jesus promises the Holy Spirit to his disciples.'],['Romans 8:35-39','Nothing separates believers from Christ’s love.'],['Hebrews 10:24-25','Encourage one another in fellowship.']]],
+[/anger|angry|temper/, [['Proverbs 15:1','A gentle answer can turn away wrath.'],['Ecclesiastes 7:9','Do not be quick to anger.']]],
+[/worry|anxi|fear/, [['Psalm 56:3-4','Trust God when afraid.'],['Isaiah 26:3-4','Trust in the Lord.']]],
+[/grief|death|died|mourning|passed away/, [['Psalm 42:5-11','Lament and hope in God.'],['Revelation 21:1-5','The hope of God’s renewed creation.']]],
+[/estrang|anything to do|nothing to do|cut me off|distanc/, [['Ephesians 4:31-32','Put away bitterness and practice kindness.'],['Psalm 139:23-24','Invite God to examine your heart.']]]];
+ const subject=q+' '+result.studies.map(x=>x.title).join(' ').toLowerCase();
+ for(const [pattern,refs] of extra)if(pattern.test(subject))for(const [ref,note] of refs)add(ref,note);
+
  if(!result.studies.length){for(const t of topics){const terms=tokenize(t[1]+' '+t[2]);const hits=[...tokenize(q)].filter(w=>terms.has(w));if(hits.length>=2)for(let i=3;i<t.length;i+=2)add(t[i],t[i+1]);}}
  if(!found.length&&!result.studies.length){for(const {x,score} of ranked.slice(0,2))if(score>=10)for(const ref of x.refs)add(ref,'Possible related topic: '+x.title);}
- return found;
+ const used=result.studies.flatMap(x=>[...x.refs,...x.support]).concat(['Matthew 6:25-34','Galatians 5:16-25','John 15:4-5','James 1:5','Psalm 139:23-24']);
+ const parse=r=>{const m=r.match(/^(.+?) (\d+):(\d+)(?:[-–](\d+))?$/);return m?[m[1].toLowerCase(),+m[2],+m[3],+(m[4]||m[3])]:null};
+ const overlap=(a,b)=>{if(normalize(a)===normalize(b))return true;const x=parse(a),y=parse(b);return x&&y&&x[0]===y[0]&&x[1]===y[1]&&x[2]<=y[3]&&y[2]<=x[3]};
+ return found.filter(p=>{if(used.some(r=>overlap(r,p.reference)))return false;used.push(p.reference);return true;});
 }
 return {retrieve,discover};})();

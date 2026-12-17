@@ -14,3 +14,6 @@ Lighter sage and emerald controls, readable study buttons, separate related topi
 
 ## Scripture First
 Related passages are shown independently of guided study matching. Curated references only; no AI or full Bible text search.
+
+## 3.9.4
+Key passages appear with guided studies; additional curated passages for selected themes appear below, excluding overlapping same-chapter references. Not full Bible search.
