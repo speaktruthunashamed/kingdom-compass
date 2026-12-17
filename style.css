@@ -14,3 +14,19 @@ body{background:linear-gradient(#e0f2fa,#fdfbf5 650px);color:#163e34;padding-bot
 .translation-bar[hidden]{display:none!important}.translation-bar select{flex:0 1 260px}.translation-bar{justify-content:center}
 
 #guideform label{display:block;margin-top:1.2rem} #guideform textarea{min-height:90px} #passageform input{display:block;width:100%;padding:12px;margin:8px 0;box-sizing:border-box} #chapterlinks{margin-top:12px} .refs .button{display:inline-block;margin:4px 0;font-size:.85rem} .quicklinks.simple{grid-template-columns:repeat(auto-fit,minmax(95px,1fr))}
+
+/* 3.9.1 — light, accessible visual refinement */
+body{color:#294b40;background:linear-gradient(#eaf6f4,#faf8f2 650px)}
+header,.brand,nav a{color:#246b50} a,.refs a{color:#246b50}
+button,.button{background:#2b7659;color:#fff;min-height:44px;padding:11px 16px;line-height:1.45}
+button.secondary,.button.secondary,.refs a.button{background:#e4f3eb;color:#246b50;border:1px solid #a5ceb8;border-radius:12px;padding:11px 16px;text-decoration:none}
+.refs a.button{display:inline-flex;align-items:center;margin:8px 0 14px;font-size:.9rem}
+.refs>div{padding:4px 0 8px}.refs>div>a:not(.button){padding:10px 0}
+.discovery-free{background:#e4f3eb;color:#246b50;border-color:#a5ceb8}
+.deeper-section,.examine-section{margin:24px 0;padding:18px;border:1px solid #d5e5da;border-radius:16px;background:#fcfefc}
+.deeper-section h3,.examine-section h3{color:#246b50;margin:0 0 10px}
+.deeper-section p{margin:0 0 16px}.related-topics{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
+.related-topics button.secondary{display:flex;align-items:center;justify-content:space-between;text-align:left;width:100%;margin:0;min-height:48px;gap:12px}
+.related-topics button:after{content:'›';font-size:1.35em;line-height:1;color:#246b50}
+.examine-section p:last-child{margin-bottom:0}.answer article{padding-bottom:24px}.answer article:last-of-type{margin-bottom:24px}
+@media(max-width:600px){.related-topics{grid-template-columns:1fr}.deeper-section,.examine-section{padding:16px;margin:24px 0}.ask button{margin-bottom:10px}}
