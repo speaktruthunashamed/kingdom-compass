@@ -1,2 +1,7 @@
-Kingdom Compass 3.6 — Visual Refinement
+Kingdom Compass 3.7 — Visual Refinement
 Upload all 11 files to the existing GitHub Pages repository root. Existing local storage keys are unchanged. Explore requires a category selection. My Walk groups personal tools. AI is not connected. Bible reading links require internet.
+
+3.7: 145 studies; conservative phrase routing and title scoring; translation selector visible on Home, Explore, study and Settings. Local matching remains limited.
+
+## 3.8 — Discover, Study, Walk
+Optional COMPASS guides, nine reading journeys, chapter selection, journal reflection saving. Bible links use the selected translation and require internet. Existing data and storage keys retained. No AI.

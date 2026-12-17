@@ -9,17 +9,28 @@ const topics=[
 ['Temptation and habits','temptation tempted addiction lust porn sin habit scrolling','stop overcome flesh struggle','Galatians 5:16-26','Paul calls believers to walk by the Spirit rather than gratify the flesh.','1 Corinthians 10:12-14','Paul warns against presumption and calls believers to flee idolatry, trusting God in temptation.','James 1:13-18','James distinguishes temptation from God’s good gifts.']];
 const tokenize=s=>new Set((s.toLowerCase().match(/[a-z]+/g)||[]));
 function retrieve(question,ranked){
- const q=question.toLowerCase().replace(/[’‘]/g,"'"); const w=tokenize(q);
- const family=/\b(child(?:ren)?|kids?|sons?|daughters?|teen(?:ager)?s?)\b/.test(q);
+ const q=question.toLowerCase().replace(/[’‘]/g,"'");
  const safety=/\b(suicide|kill myself|end my life|abuse|abusive|unsafe|violence|threatened)\b/i.test(q);
- const matched=family?FAMILY_CONTEXT.map((r,i)=>({r,i})).filter(({r})=>new RegExp(r[1],'i').test(q)):[];
- const anger=/\b(anger|angry|yell\w*|snap\w*|patience|impatient|frustrat\w*|temper|shout\w*)\b/.test(q);
- const obedience=/\b(obey|disobey\w*|misbehav\w*|won.t listen|not listening|don.t listen|disciplin\w*)\b/.test(q);
- let studies=[],selected=[];
- if(family){studies=matched.map(({i})=>DATA[DATA.length-FAMILY_CONTEXT.length+i]); if(anger){selected.push(topics[0]);studies.push(DATA[0]);} if(obedience)studies.push(DATA[1]);
- if(!studies.length)return {mode:'local',question,topics:[],studies:[],safety,clarify:['My children are distancing themselves from me','My children won’t listen to me','My children are walking away from God','My child is being bullied','I cannot financially provide for my children','I am losing patience with my children','My child died']};
- }else{selected=topics.slice(1).filter(t=>t[1].split(' ').some(v=>w.has(v))).slice(0,3); studies=ranked.filter(y=>y.score>=5).slice(0,3).map(y=>y.x);}
- if(family&&/\b(bills|money|financial|debt|rent)\b/.test(q))selected.push(topics[1]);
- return {mode:'local',question,topics:selected.map(t=>({title:t[0],passages:[3,5,7].map(i=>({reference:t[i],context:t[i+1]}))})),studies:[...new Set(studies)],safety};
+ const rules=[
+ [144,/\b(mother|mom|mum|father|dad|parents?)\b/,/won.t (talk|speak|communicate)|doesn.t (talk|speak|communicate)|not (talking|speaking|communicating)|cut me off|shut me out|nothing to do with me|ignores me|stopped (talking|speaking)|distanc/],
+ [138,/\b(children|kids?|sons?|daughters?|child)\b/,/won.t (talk|speak)|nothing to do with me|cut me off|shut me out|distanc|not talking/],
+ [141,/\b(children|kids?|sons?|daughters?|child)\b/,/died|passed away|death/],
+ [140,/\b(children|kids?|sons?|daughters?|child)\b/,/bullied|bullying/],
+ [139,/\b(children|kids?|sons?|daughters?|child)\b/,/walking away from god|turning away from (god|faith)|lost (their|his|her) faith/],
+ [142,/\b(children|kids?|sons?|daughters?|child)\b/,/afford|financial|provide|feed/],
+ [143,/\b(children|kids?|sons?|daughters?|child)\b/,/disrespect|don.t respect|talk back/],
+ [0,/\b(children|kids?|sons?|daughters?|child)\b/,/patience|impatient|angry|yell|snap|frustrat/],
+ [1,/\b(children|kids?|sons?|daughters?|child)\b/,/won.t listen|don.t listen|disobey|not listening/],
+ [14,/\b(wife|husband|spouse|marriage)\b/,/growing apart|disconnect|won.t talk|nothing to do|distanc/],
+ [38,/\b(job|work|career)\b/,/don.t enjoy|hate|dislike/],
+ [77,/\b(phone|scrolling|doomscrolling)\b/,/addict|stop|too much|doomscrolling/],
+ [62,/\bgod\b/,/forgotten|abandoned|forsaken/], [88,/\bgod\b/,/silent|not speaking/],
+ [28,/\b(bills|rent)\b/,/can.t pay|not enough|afford|behind/], [58,/\b(died|passed away|death)\b/,/loved one|mother|father|brother|sister|friend|someone/],
+ [76,/\bsin\b/,/same|again|repeated|keep falling/], [27,/\bgod\b/,/will|own desire/]];
+ let hit=rules.find(([id,a,b])=>a.test(q)&&b.test(q));
+ let studies=hit?[DATA[hit[0]]]:[];
+ if(!hit){const top=ranked[0],next=ranked[1];if(top&&top.score>=18&&(!next||top.score-next.score>=5))studies=[top.x];}
+ if(safety&&!studies.length&&/abuse|abusive|violence|threatened/.test(q))studies=[DATA[17]];
+ return {mode:'local',question,topics:[],studies,safety,clarify:studies.length?undefined:['I am struggling with a relationship','I need wisdom about a decision','I am struggling with fear or anxiety']};
 }
 return {retrieve};})();
