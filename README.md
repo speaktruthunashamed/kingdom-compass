@@ -5,3 +5,6 @@ Upload all 11 files to the existing GitHub Pages repository root. Existing local
 
 ## 3.8 — Discover, Study, Walk
 Optional COMPASS guides, nine reading journeys, chapter selection, journal reflection saving. Bible links use the selected translation and require internet. Existing data and storage keys retained. No AI.
+
+## 3.9 — Biblical Keyword Discovery
+Curated aliases for all 145 studies, exact topic matching before conservative ranking, selected related topics, updated offline cache. Local search is not AI.
