@@ -13,11 +13,20 @@ const normalize=s=>s.toLowerCase().replace(/[’‘]/g,"'").replace(/[^a-z0-9']+
 const shortQuery=s=>normalize(s).replace(/^(?:i am|i'm|im|i feel|i have|i struggle with|i am struggling with|struggling with|help me with|what does the bible say about|what does scripture say about|how do i deal with)\s+/,'').trim();
 const index=new Map();
 DATA.forEach((x,i)=>[x.title,...aliases[i]].forEach(a=>{let k=normalize(a);if(!index.has(k))index.set(k,x)}));
-const followups={46:['Financial stress','Worry about children','Health anxiety','New job','Housing','Overthinking'],52:['Patience','Yelling at kids','Self control'],67:['Broken trust','Bitterness','Boundaries'],50:['Rejection','Friendship','Parent estrangement']};
+const followups={141:["Grief","Missing someone","Why suffering"],58:["Missing someone","Why suffering","Comfort grieving person"],46:['Financial stress','Worry about children','Health anxiety','New job','Housing','Overthinking'],52:['Patience','Yelling at kids','Self control'],67:['Broken trust','Bitterness','Boundaries'],50:['Rejection','Friendship','Parent estrangement']};
 function retrieve(question,ranked){
  const q=question.toLowerCase().replace(/[’‘]/g,"'");
  const safety=/\b(suicide|kill myself|end my life|abuse|abusive|unsafe|violence|threatened)\b/i.test(q);
+ const child=/\b(child|children|kid|kids|son|daughter|baby|infant)\b/;
+ const ambiguousLoss=/\b(?:lost|losing) (?:my|our|a) (?:child|children|kid|son|daughter|baby|infant)\b/.test(q)&&! /died|death|passed away|passed on|custody|estrang|missing|kidnap|faith|contact|patience/.test(q);
+ if(ambiguousLoss)return {mode:'local',question,topics:[],studies:[],safety,related:[],clarify:['My child died','I lost custody of my child','My children distance themselves from me','My child is missing'],lossClarify:true};
+ if(child.test(q)&&/missing|kidnap|can.t find/.test(q))return {mode:'local',question,topics:[],studies:[],safety,related:[],clarify:[],missingChild:true};
+ if(child.test(q)&&/custody/.test(q))return {mode:'local',question,topics:[],studies:[DATA[138]],safety,related:['Wisdom','Grief'],custody:true};
  const rules=[
+ [141,child,/\bdied\b|passed away|passed on|\bdeath\b|\bbereavement\b|grieving (?:my|our) (?:baby|child|son|daughter)|stillbirth|miscarriage/],
+ [58,/\b(brother|sister|mother|father|mom|dad|wife|husband|friend|grandmother|grandfather|loved one)\b/,/passed away|passed on|\bdied\b|\bdeath\b|\blost my\b|\blost our\b/],
+ [58,/\b(mourning|bereavement|grieving|grief)\b/,/./],
+ [46,/\b(worry|worried|worrying|anxious|anxiety)\b/,/can.t stop|all the time|constantly/],
  [144,/\b(mother|mom|mum|father|dad|parents?)\b/,/won.t (talk|speak|communicate)|doesn.t (talk|speak|communicate)|not (talking|speaking|communicating)|cut me off|shut me out|nothing to do with me|ignores me|stopped (talking|speaking)|distanc/],
  [138,/\b(children|kids?|sons?|daughters?|child)\b/,/won.t (talk|speak)|nothing to do with me|cut me off|shut me out|distanc|not talking/],
  [141,/\b(children|kids?|sons?|daughters?|child)\b/,/died|passed away|death/],
@@ -37,6 +46,7 @@ function retrieve(question,ranked){
  let direct=DATA.find(x=>normalize(x.title)===normalize(q));
  let studies=direct?[direct]:hit?[DATA[hit[0]]]:[];
  if(!studies.length){const exact=index.get(shortQuery(q))||index.get(normalize(q));if(exact)studies=[exact];}
+ if(!studies.length){const clean=shortQuery(q).replace(/\b(?:just|really|very|currently|constantly|lately|today|so)\b/g,' ').replace(/\s+/g,' ').trim();const exact=index.get(clean);if(exact)studies=[exact];}
  if(!studies.length){const top=ranked[0],next=ranked[1];if(top&&top.score>=18&&(!next||top.score-next.score>=5))studies=[top.x];}
  if(safety&&!studies.length&&/abuse|abusive|violence|threatened/.test(q))studies=[DATA[17]];
  return {mode:'local',question,topics:[],studies,safety,related:studies.length?(followups[studies[0].id]||[]):[],clarify:studies.length?undefined:['I am struggling with a relationship','I need wisdom about a decision','I am struggling with fear or anxiety']};
