@@ -9,5 +9,8 @@ Optional COMPASS guides, nine reading journeys, chapter selection, journal refle
 ## 3.9 — Biblical Keyword Discovery
 Curated aliases for all 145 studies, exact topic matching before conservative ranking, selected related topics, updated offline cache. Local search is not AI.
 
-## 3.9.2 — Visual Refinement
+## 3.9.3 — Visual Refinement
 Lighter sage and emerald controls, readable study buttons, separate related topics and reflection sections, updated offline cache. Existing search and study data unchanged.
+
+## Scripture First
+Related passages are shown independently of guided study matching. Curated references only; no AI or full Bible text search.

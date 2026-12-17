@@ -28,7 +28,7 @@ function retrieve(question,ranked){
  [58,/\b(mourning|bereavement|grieving|grief)\b/,/./],
  [46,/\b(worry|worried|worrying|anxious|anxiety)\b/,/can.t stop|all the time|constantly/],
  [144,/\b(mother|mom|mum|father|dad|parents?)\b/,/won.t (talk|speak|communicate)|doesn.t (talk|speak|communicate)|not (talking|speaking|communicating)|cut me off|shut me out|nothing to do with me|ignores me|stopped (talking|speaking)|distanc/],
- [138,/\b(children|kids?|sons?|daughters?|child)\b/,/won.t (talk|speak)|nothing to do with me|cut me off|shut me out|distanc|not talking/],
+ [138,/\b(children|kids?|sons?|daughters?|child)\b/,/won.t (talk|speak)|(?:nothing|anything) to do with me|refuses? to (?:talk|speak)|out of (?:her|his|their) life|estrang|cut me off|shut me out|distanc|not talking/],
  [141,/\b(children|kids?|sons?|daughters?|child)\b/,/died|passed away|death/],
  [140,/\b(children|kids?|sons?|daughters?|child)\b/,/bullied|bullying/],
  [139,/\b(children|kids?|sons?|daughters?|child)\b/,/walking away from god|turning away from (god|faith)|lost (their|his|her) faith/],
@@ -51,4 +51,20 @@ function retrieve(question,ranked){
  if(safety&&!studies.length&&/abuse|abusive|violence|threatened/.test(q))studies=[DATA[17]];
  return {mode:'local',question,topics:[],studies,safety,related:studies.length?(followups[studies[0].id]||[]):[],clarify:studies.length?undefined:['I am struggling with a relationship','I need wisdom about a decision','I am struggling with fear or anxiety']};
 }
-return {retrieve};})();
+// Independent passage discovery: curated concepts plus references from matching studies.
+function discover(question,ranked,result){
+ const q=normalize(question); const found=[]; const seen=new Set();
+ const add=(reference,context)=>{if(!seen.has(reference)&&found.length<8){seen.add(reference);found.push({reference,context});}};
+ if(result.missingChild||result.lossClarify)return [];
+ const concepts=[
+ [/\b(children|kids?|child|sons?|daughters?|parents?|mother|father|mom|dad)\b/, /anything to do|nothing to do|estrang|cut me off|shut me out|reject|won't (talk|speak)|refus|distanc|don't want|doesn't want/, [['Romans 12:17-21','Pursue peace where possible without retaliation.'],['Psalm 34:18','God is near the brokenhearted.'],['James 1:19-20','Listen patiently and restrain anger.'],['Colossians 3:12-14','Practice compassion and forgiveness.']]],
+ [/\b(worry|worried|worrying|anxiety|anxious|overthinking|fear|afraid)\b/, /./,[['Matthew 6:25-34','Jesus teaches trust in the Father and seeking His kingdom.'],['Philippians 4:6-9','Bring concerns to God in prayer.'],['1 Peter 5:7','Cast your cares on God.']]],
+ [/\b(grief|grieving|mourning|died|death|bereavement)\b|passed away/, /./,[['Psalm 34:18','God is near the brokenhearted.'],['John 11:32-36','Jesus weeps with those grieving.'],['2 Corinthians 1:3-4','God comforts those in affliction.']]],
+ [/\b(rejected|rejection|lonely|loneliness|abandoned)\b/, /./,[['Psalm 34:18','God is near the brokenhearted.'],['Romans 8:31-39','Paul describes the security of God’s love in Christ.']]]];
+ for(const [a,b,refs] of concepts)if(a.test(q)&&b.test(q))for(const [ref,note] of refs)add(ref,note);
+ for(const x of result.studies)for(const ref of x.refs)add(ref,'From the related study: '+x.title);
+ if(!result.studies.length){for(const t of topics){const terms=tokenize(t[1]+' '+t[2]);const hits=[...tokenize(q)].filter(w=>terms.has(w));if(hits.length>=2)for(let i=3;i<t.length;i+=2)add(t[i],t[i+1]);}}
+ if(!found.length&&!result.studies.length){for(const {x,score} of ranked.slice(0,2))if(score>=10)for(const ref of x.refs)add(ref,'Possible related topic: '+x.title);}
+ return found;
+}
+return {retrieve,discover};})();
